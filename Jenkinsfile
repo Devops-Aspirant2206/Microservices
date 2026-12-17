@@ -50,11 +50,11 @@ pipeline{
             }
         }
         stage ("deploy the k8s pods") {
-            steps (
+            steps {
                 sh "kubectl apply -f k8s/"
                 sh "kubectl get pods deployments"
                 sh "kubectl get pods"
-            )
+            }
         }
 
     }
