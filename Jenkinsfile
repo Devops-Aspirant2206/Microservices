@@ -17,15 +17,11 @@ pipeline{
                 sh "docker rmi -f learningdocker2206/product-services:v1 || true"
             }
         }
-        stage  ("Build a auth-serviceimage") {
+        stage ("Build a auth-serviceimage") {
             steps {
                 sh "docker build -t auth-service:v1 ./auth-service"
-            }
-            steps {
-                sh "docker build -t product-services:v1 ./product-service"
-            }
-            steps {
-                sh "docker build -t order-services:v1 ./order-service"
+                sh "docker build -t product-services:v1 ./product-services"
+                sh "docker build -t order-services:v1 ./order-services"
             }
         }
         stage("docker login to dockerhub") {
@@ -37,8 +33,8 @@ pipeline{
         stage("Tag the images") {
             steps {
                 sh "docker tag auth-service:v1 learningdocker2206/auth-service:v1"
-                sh "docker tag product-service:v1 learningdocker2206/product-services:v1"
-                sh "docker tag order-service:v1 learningdocker2206/order-services:v1"
+                sh "docker tag product-services:v1 learningdocker2206/product-services:v1"
+                sh "docker tag order-services:v1 learningdocker2206/order-services:v1"
             }
         }
         stage ("Push the images to dockerhub") {
