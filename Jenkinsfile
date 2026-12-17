@@ -10,18 +10,22 @@ pipeline{
             steps {
                 sh "docker rm -f auth-container product-container order-container || true"
 
-                sh "docker rmi -f auth-service:v1 product-service:v1 order-service:v1 || true"
+                sh "docker rmi -f auth-service:v1 product-services:v1 order-services:v1 || true"
 
                 sh "docker rmi -f learningdocker2206/auth-service:v1 || true"
                 sh "docker rmi -f learningdocker2206/order-services:v1 || true"
                 sh "docker rmi -f learningdocker2206/product-services:v1 || true"
             }
         }
-        stage ("Build a auth-serviceimage") {
+        stage  ("Build a auth-serviceimage") {
             steps {
                 sh "docker build -t auth-service:v1 ./auth-service"
-                sh "docker build -t product-service:v1 ./product-service"
-                sh "docker build -t order-service:v1 ./order-service"
+            }
+            steps {
+                sh "docker build -t product-services:v1 ./product-service"
+            }
+            steps {
+                sh "docker build -t order-services:v1 ./order-service"
             }
         }
         stage("docker login to dockerhub") {
