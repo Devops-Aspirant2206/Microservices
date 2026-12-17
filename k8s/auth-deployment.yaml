@@ -20,6 +20,6 @@ spec:
         - name: auth-container
           image: learningdocker2206/auth-service:v1
 
-          port:
+          ports:
           - containerPort: 5001
           

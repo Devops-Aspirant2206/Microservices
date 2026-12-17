@@ -20,6 +20,6 @@ spec:
         - name: product-container
           image: learningdocker2206/product-services:v1
 
-          port:
+          ports:
           - containerPort: 5003
           

@@ -20,6 +20,6 @@ spec:
         - name: order-container
           image: learningdocker2206/order-services:v1
 
-          port:
+          ports:
           - containerPort: 5002
           
