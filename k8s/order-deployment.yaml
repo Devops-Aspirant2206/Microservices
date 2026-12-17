@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: auth-app
+
+  template:    
+    metadata:
+      labels:
+        app: order-app
+
+    spec:
+      containers:
+        - name: order-container
+          image: learningdocker2206/order-services:v1
+
+          port:
+          -containerPort: 5002
+          
