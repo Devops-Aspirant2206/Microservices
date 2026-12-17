@@ -10,8 +10,4 @@ COPY . .
 
 EXPOSE 5003
 
-<<<<<<< HEAD
 CMD ["python", "app.py"]
-=======
-CMD ["python", "app.py"]
->>>>>>> 9068a57 (For K8S)
