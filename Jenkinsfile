@@ -20,11 +20,7 @@ pipeline{
         stage ("Build a auth-serviceimage") {
             steps {
                 sh "docker build -t auth-service:v1 ./auth-service"
-            }
-            steps {
                 sh "docker build -t product-service:v1 ./product-service"
-            }
-            steps {
                 sh "docker build -t order-service:v1 ./order-service"
             }
         }
