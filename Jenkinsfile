@@ -17,7 +17,7 @@ pipeline{
                 sh "docker rmi -f learningdocker2206/product-services:v1 || true"
             }
         }
-        stage  ("Build a auth-serviceimage") {
+        stage ("Build a auth-serviceimage") {
             steps {
                 sh "docker build -t auth-service:v1 ./auth-service"
             }
