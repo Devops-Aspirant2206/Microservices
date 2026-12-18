@@ -6,29 +6,26 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-     http:
-       paths:
-         
-       - path: /auth
-          pathType: Prefix
-          backend:
-            service:
-              name: auth-service
-              port:
-                number: 80
-
-       - path: /product
-          pathType: Prefix
-          backend:
-            service:
-              name: product-service
-              port:
-                number: 80
-
-       - path: /order
-          pathType: Prefix
-          backend:
-            service:
-              name: order-service
-              port:
-                number: 80        
+    - http:
+        paths:
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: 80
+          - path: /product
+            pathType: Prefix
+            backend:
+              service:
+                name: product-service
+                port:
+                  number: 80
+          - path: /order
+            pathType: Prefix
+            backend:
+              service:
+                name: order-service
+                port:
+                  number: 80        
