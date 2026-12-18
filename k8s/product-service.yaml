@@ -1,0 +1,15 @@
+apiversion: v1
+kind: Service
+metadata:
+  name: product-service  
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: product-app
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5003
