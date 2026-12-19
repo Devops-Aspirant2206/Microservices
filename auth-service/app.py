@@ -2,7 +2,7 @@
 from flask import Flask, jsonify
 app = Flask(__name__)
 
-@app.route("/login")
+@app.route("/auth")
 def login():
     return jsonify({"message": "Login microservices running"})
 
